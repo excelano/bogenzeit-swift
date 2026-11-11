@@ -3,9 +3,9 @@
 The Swift engine for Bogenzeit, time read as position on the Sun's arc: spans
 from solar noon (☉) or solar midnight (○), a hundred per half-arc, with
 kiloseconds as the fixed scale beside them. The standard, its reference
-implementation and the test vectors every port passes live at
+implementation and its test vectors live at
 https://github.com/excelano/bogenzeit; this package is how Apple apps compute
-and show a reading.
+and show a reading, and it passes those vectors.
 
 ## What is here
 
@@ -40,3 +40,7 @@ then:
 
 The tests run the engine against the vectors: event times within a second,
 displayed values exact.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
