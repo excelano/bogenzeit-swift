@@ -15,7 +15,8 @@ whenever that file regenerates.
 ## Rules
 
 The engine reproduces the reference step for step, including the declination being taken at solar
-noon's UTC hour and minute with the seconds dropped; an engine that is "more accurate" fails the
+noon in hours from the civil date's UTC midnight, which near the date line falls below 0 or above 24;
+an engine that is "more accurate" fails the
 vectors. Displayed spans and kiloseconds are the floor of the signed value, so an anchor or event
 shows only once it has been reached. Position replaces sign: number left of the glyph is before,
 right is after, no `+` or `−`. A plain space separates number and glyph. The persisted raw values of

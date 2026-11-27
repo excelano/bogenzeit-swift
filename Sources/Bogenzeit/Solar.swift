@@ -52,13 +52,12 @@ public enum Solar {
     }
 
     /// Seconds from solar noon to the Sun's center reaching `altitude`, the same
-    /// on both sides of noon. The declination is evaluated at solar noon's UTC
-    /// hour and minute with the seconds dropped; a port keeps that truncation
-    /// so its event times agree with the vectors.
+    /// on both sides of noon. The declination is evaluated at solar noon, in
+    /// hours from `day`'s UTC midnight; near the date line that hour falls
+    /// below 0 or above 24.
     public static func halfArc(on day: CalendarDay, latitude: Double, longitude: Double, altitude: Double) -> HalfArc {
-        let sod = noon(on: day, longitude: longitude).secondsOfUTCDay
-        let utcHour = (sod / 3600).rounded(.down) + (sod.truncatingRemainder(dividingBy: 3600) / 60).rounded(.down) / 60
-        let decl = terms(on: day, utcHour: utcHour).declination
+        let hoursSinceMidnight = noon(on: day, longitude: longitude).timeIntervalSince(day.midnightUTC) / 3600
+        let decl = terms(on: day, utcHour: hoursSinceMidnight).declination
         let phi = latitude * .pi / 180
         let x = (sin(altitude * .pi / 180) - sin(phi) * sin(decl)) / (cos(phi) * cos(decl))
         if x < -1 { return .alwaysAbove }
